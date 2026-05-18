@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ARAS — YOLO Detector"
+            android:textColor="#e0e0e0"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lenovo Phab2 Pro | Snapdragon 652"
+            android:textColor="#888888"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Model selection label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECT MODEL:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Model selection buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnModelV8"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLOv8n"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnModelV11"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO11n"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnModelV26"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO26n"
+                android:textSize="12sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"/>
+
+        </LinearLayout>
+
+        <!-- Current model indicator -->
+        <TextView
+            android:id="@+id/tvCurrentModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Active model: YOLO26n"
+            android:textColor="#4fc3f7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- YOLO Video buttons -->
+        <Button
+            android:id="@+id/btnVideo1"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="▶  Run video1_newyork.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#4fc3f7"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnVideo2"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="▶  Run test_video4.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#4fc3f7"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnVideo3"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="▶  Run video2_london.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#4fc3f7"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- YOLO Progress -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select a model and then a video to begin"
+            android:textColor="#aaaaaa"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- YOLO Results box -->
+        <TextView
+            android:id="@+id/tvResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0f3460"
+            android:padding="12dp"
+            android:textColor="#e0e0e0"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:layout_marginBottom="16dp"/>
+
+        <!-- YOLO Save and Reset button -->
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4BE;  Save Results &amp; Reset"
+            android:backgroundTint="#0f3460"
+            android:textColor="#81d4fa"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- VLM SECTION                                 -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333355"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CLOUD VLM ADVICE TEST"
+            android:textColor="#e0e0e0"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="First 30 frames | Advice generation prompt"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECT API:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnApiGroq"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Groq (Llama-4)"
+                android:textSize="12sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"
+                android:layout_marginEnd="6dp"/>
+
+            <Button
+                android:id="@+id/btnApiPixtral"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Pixtral-12B"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCurrentApi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Active API: Groq (Llama-4-Scout)"
+            android:textColor="#4fc3f7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnVlmVideo1"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  VLM &#x2014; video1_newyork.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#81d4fa"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnVlmVideo2"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  VLM &#x2014; test_video4.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#81d4fa"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnVlmVideo3"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  VLM &#x2014; video2_london.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#81d4fa"
+            android:layout_marginBottom="20dp"/>
+
+        <ProgressBar
+            android:id="@+id/vlmProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvVlmStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select an API and a video to begin"
+            android:textColor="#aaaaaa"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/tvVlmResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0a1628"
+            android:padding="12dp"
+            android:textColor="#e0e0e0"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnVlmSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4BE;  Save VLM Results &amp; Reset"
+            android:backgroundTint="#0a1628"
+            android:textColor="#81d4fa"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- ASYNC YOLO + PIXTRAL SECTION                -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333355"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="YOLO + PIXTRAL ASYNC TEST"
+            android:textColor="#e0e0e0"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="YOLO every frame | Pixtral every 5 frames async"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECT YOLO MODEL:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnAsyncModelV8"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLOv8n"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAsyncModelV11"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO11n"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnAsyncModelV26"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO26n"
+                android:textSize="12sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvAsyncCurrentModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Active: YOLO26n + Pixtral-12B"
+            android:textColor="#4fc3f7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnAsyncVideo1"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Async &#x2014; video1_newyork.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#ce93d8"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnAsyncVideo2"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Async &#x2014; test_video4.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#ce93d8"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnAsyncVideo3"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Async &#x2014; video2_london.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#ce93d8"
+            android:layout_marginBottom="20dp"/>
+
+        <ProgressBar
+            android:id="@+id/asyncProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvAsyncStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select a model and video to begin"
+            android:textColor="#aaaaaa"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/tvAsyncResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1a0a2e"
+            android:padding="12dp"
+            android:textColor="#e0e0e0"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnAsyncSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4BE;  Save Async Results"
+            android:backgroundTint="#1a0a2e"
+            android:textColor="#ce93d8"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- EVENT-DRIVEN ASYNC SECTION                  -->
+        <!-- ═══════════════════════════════════════════ -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#333355"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="YOLO + PIXTRAL EVENT-DRIVEN"
+            android:textColor="#e0e0e0"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pixtral triggered when detections &gt; 3"
+            android:textColor="#888888"
+            android:textSize="12sp"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECT YOLO MODEL:"
+            android:textColor="#aaaaaa"
+            android:textSize="11sp"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btnEventModelV8"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLOv8n"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnEventModelV11"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO11n"
+                android:textSize="12sp"
+                android:backgroundTint="#16213e"
+                android:textColor="#aaaaaa"
+                android:layout_marginEnd="4dp"/>
+
+            <Button
+                android:id="@+id/btnEventModelV26"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="YOLO26n"
+                android:textSize="12sp"
+                android:backgroundTint="#0f3460"
+                android:textColor="#4fc3f7"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvEventCurrentModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Active: YOLO26n + Pixtral-12B"
+            android:textColor="#4fc3f7"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnEventVideo1"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Event &#x2014; video1_newyork.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#ffcc80"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnEventVideo2"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Event &#x2014; test_video4.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#ffcc80"
+            android:layout_marginBottom="12dp"/>
+
+        <Button
+            android:id="@+id/btnEventVideo3"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x25B6;  Event &#x2014; video2_london.mp4"
+            android:backgroundTint="#16213e"
+            android:textColor="#ffcc80"
+            android:layout_marginBottom="20dp"/>
+
+        <ProgressBar
+            android:id="@+id/eventProgressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvEventStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select a model and video to begin"
+            android:textColor="#aaaaaa"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/tvEventResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1a1500"
+            android:padding="12dp"
+            android:textColor="#e0e0e0"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:text=""
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnEventSave"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="&#x1F4BE;  Save Event Results &amp; Reset"
+            android:backgroundTint="#1a1500"
+            android:textColor="#ffcc80"
+            android:visibility="gone"
+            android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</ScrollView>
